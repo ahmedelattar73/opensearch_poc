@@ -1,0 +1,25 @@
+services:
+  php:
+    image: php:8.3-apache
+    ports: ["8080:80"]
+    environment:
+      OPENSEARCH_URL: https://opensearch:9200
+      OPENSEARCH_USERNAME: admin
+      OPENSEARCH_PASSWORD: Test-Pass-123!
+    volumes: [".:/var/www/html"]
+    depends_on: [opensearch]
+
+  opensearch:
+    image: opensearchproject/opensearch:2.17.1
+    environment:
+      - discovery.type=single-node
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=Test-Pass-123!
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports: ["9200:9200"]
+
+  dashboards:
+    image: opensearchproject/opensearch-dashboards:2.17.1
+    environment:
+      - OPENSEARCH_HOSTS=["https://opensearch:9200"]
+    ports: ["5601:5601"]
+    depends_on: [opensearch]
