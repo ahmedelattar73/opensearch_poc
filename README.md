@@ -65,17 +65,3 @@ docker compose down       # stop, keep the data
 docker compose down -v    # stop and delete the data
 ```
 
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| Page shows `failed (503)` | OpenSearch is still starting. Wait a minute and reload. |
-| Page shows `failed (401)` | The password in `docker-compose.yml` is different for PHP and OpenSearch. Make `OPENSEARCH_PASSWORD` and `OPENSEARCH_INITIAL_ADMIN_PASSWORD` the same, then run `docker compose up -d`. |
-| OpenSearch will not start | Give Docker at least 4 GB of memory in Docker Desktop settings. |
-| Port already in use | Stop the other program using port 8080, 9200 or 5601, or change the port on the left side in `docker-compose.yml`. |
-| Changed the password but login fails | The password is saved in the data volume on the first start. Run `docker compose down -v`, then `docker compose up -d`. |
-
-## Notes
-
-- The password is written in `docker-compose.yml` on purpose, because this is only a local test. Do not use it for anything real.
-- The PHP service serves the whole project folder, so `docker-compose.yml` can be opened at http://localhost:8080/docker-compose.yml.
